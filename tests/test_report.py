@@ -22,7 +22,7 @@ CASES = {
 def expected_row(pair, state):
     device, check, issue = pair
     return {"device": device, "check": check, "issue": issue, "state": state, "site_failures": CASES[state][1],
-            "next": CASES[state][2]}
+            "retest_failures": 0, "next": CASES[state][2]}
 
 
 class Pairs(unittest.TestCase):
@@ -81,7 +81,7 @@ class Report(unittest.TestCase):
         got = report(packet())
         self.assertEqual(set(got), {"revision", "decision", "items"})
         self.assertEqual({tuple(sorted(row)) for row in got["items"]},
-                         {("check", "device", "issue", "next", "site_failures", "state")})
+                         {("check", "device", "issue", "next", "retest_failures", "site_failures", "state")})
 
     def test_order_does_not_change_the_bytes_and_the_input_is_unchanged(self):
         pick = random.Random(4)

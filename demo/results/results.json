@@ -165,6 +165,7 @@
           "device": "D01",
           "issue": "I01",
           "next": "HUMAN_REVIEW",
+          "retest_failures": 0,
           "site_failures": 0,
           "state": "READY_FOR_REVIEW"
         },
@@ -173,6 +174,7 @@
           "device": "D02",
           "issue": "I02",
           "next": "LINKED_RETEST",
+          "retest_failures": 0,
           "site_failures": 1,
           "state": "RETEST_REQUIRED"
         },
@@ -181,6 +183,7 @@
           "device": "D03",
           "issue": "I03",
           "next": "REPORT_FIX",
+          "retest_failures": 0,
           "site_failures": 2,
           "state": "OPEN"
         },
@@ -189,6 +192,7 @@
           "device": "D04",
           "issue": "I04",
           "next": "HUMAN_REVIEW",
+          "retest_failures": 0,
           "site_failures": 1,
           "state": "READY_FOR_REVIEW"
         }
@@ -391,6 +395,7 @@
           "device": "D01",
           "issue": "I01",
           "next": "HUMAN_REVIEW",
+          "retest_failures": 0,
           "site_failures": 0,
           "state": "READY_FOR_REVIEW"
         },
@@ -399,6 +404,7 @@
           "device": "D02",
           "issue": "I02",
           "next": "HUMAN_REVIEW",
+          "retest_failures": 0,
           "site_failures": 1,
           "state": "READY_FOR_REVIEW"
         },
@@ -407,6 +413,7 @@
           "device": "D03",
           "issue": "I03",
           "next": "HUMAN_REVIEW",
+          "retest_failures": 0,
           "site_failures": 2,
           "state": "READY_FOR_REVIEW"
         },
@@ -415,6 +422,7 @@
           "device": "D04",
           "issue": "I04",
           "next": "HUMAN_REVIEW",
+          "retest_failures": 0,
           "site_failures": 1,
           "state": "READY_FOR_REVIEW"
         }
@@ -458,6 +466,7 @@
           "device": "D01",
           "issue": "I01",
           "next": "FACTORY_TEST",
+          "retest_failures": 0,
           "site_failures": 0,
           "state": "FACTORY_REQUIRED"
         }
@@ -510,6 +519,7 @@
           "device": "D01",
           "issue": "I01",
           "next": "NEW_REVISION",
+          "retest_failures": 0,
           "site_failures": 0,
           "state": "FACTORY_FAILED"
         }
@@ -553,6 +563,7 @@
           "device": "D01",
           "issue": "I01",
           "next": "SITE_TEST",
+          "retest_failures": 0,
           "site_failures": 0,
           "state": "SITE_REQUIRED"
         }
@@ -605,6 +616,7 @@
           "device": "D01",
           "issue": "I01",
           "next": "SITE_TEST",
+          "retest_failures": 0,
           "site_failures": 0,
           "state": "SITE_REQUIRED"
         }
@@ -666,6 +678,7 @@
           "device": "D02",
           "issue": "I02",
           "next": "LINKED_RETEST",
+          "retest_failures": 0,
           "site_failures": 1,
           "state": "RETEST_REQUIRED"
         }
@@ -736,6 +749,7 @@
           "device": "D02",
           "issue": "I02",
           "next": "LINKED_RETEST",
+          "retest_failures": 0,
           "site_failures": 1,
           "state": "RETEST_REQUIRED"
         }
@@ -806,6 +820,7 @@
           "device": "D02",
           "issue": "I02",
           "next": "LINKED_RETEST",
+          "retest_failures": 0,
           "site_failures": 1,
           "state": "RETEST_REQUIRED"
         }
@@ -876,6 +891,7 @@
           "device": "D02",
           "issue": "I02",
           "next": "REPORT_FIX",
+          "retest_failures": 1,
           "site_failures": 1,
           "state": "OPEN"
         }
@@ -946,6 +962,7 @@
           "device": "D02",
           "issue": "I02",
           "next": "HUMAN_REVIEW",
+          "retest_failures": 0,
           "site_failures": 1,
           "state": "READY_FOR_REVIEW"
         }
@@ -1025,6 +1042,7 @@
           "device": "D02",
           "issue": "I02",
           "next": "REPORT_FIX",
+          "retest_failures": 0,
           "site_failures": 2,
           "state": "OPEN"
         }
@@ -1086,6 +1104,7 @@
           "device": "D01",
           "issue": "I01",
           "next": "REPORT_FIX",
+          "retest_failures": 0,
           "site_failures": 1,
           "state": "OPEN"
         }
@@ -1165,6 +1184,7 @@
           "device": "D01",
           "issue": "I01",
           "next": "RECONCILE",
+          "retest_failures": 0,
           "site_failures": 1,
           "state": "CONFLICT"
         }
@@ -1240,6 +1260,7 @@
           "device": "D01",
           "issue": "I01",
           "next": "HUMAN_REVIEW",
+          "retest_failures": 0,
           "site_failures": 0,
           "state": "READY_FOR_REVIEW"
         },
@@ -1248,6 +1269,7 @@
           "device": "D01",
           "issue": "I02",
           "next": "REPORT_FIX",
+          "retest_failures": 0,
           "site_failures": 1,
           "state": "OPEN"
         }
@@ -1309,6 +1331,7 @@
           "device": "D01",
           "issue": "I01",
           "next": "REPORT_FIX",
+          "retest_failures": 0,
           "site_failures": 1,
           "state": "OPEN"
         }
@@ -1361,6 +1384,7 @@
           "device": "D01",
           "issue": "I01",
           "next": "HUMAN_REVIEW",
+          "retest_failures": 0,
           "site_failures": 0,
           "state": "READY_FOR_REVIEW"
         }
@@ -1454,6 +1478,7 @@
           "device": "D01",
           "issue": "I01",
           "next": "HUMAN_REVIEW",
+          "retest_failures": 0,
           "site_failures": 0,
           "state": "READY_FOR_REVIEW"
         },
@@ -1462,6 +1487,7 @@
           "device": "D04",
           "issue": "I04",
           "next": "HUMAN_REVIEW",
+          "retest_failures": 0,
           "site_failures": 1,
           "state": "READY_FOR_REVIEW"
         }
@@ -1581,5 +1607,236 @@
     },
     "title": "Text that is not complete JSON",
     "why": "The document stops in the middle."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "repair-after-pass",
+    "input": {
+      "events": [
+        {
+          "check": "VIDEO",
+          "day": 1,
+          "device": "D02",
+          "event": "FACTORY",
+          "link": "NONE",
+          "result": "PASS",
+          "revision": 2
+        },
+        {
+          "check": "VIDEO",
+          "day": 5,
+          "device": "D02",
+          "event": "SITE",
+          "link": "NONE",
+          "result": "PASS",
+          "revision": 2
+        },
+        {
+          "check": "VIDEO",
+          "day": 7,
+          "device": "D02",
+          "event": "FIX",
+          "link": "I02",
+          "result": "REPORTED",
+          "revision": 2
+        }
+      ],
+      "items": [
+        {
+          "check": "VIDEO",
+          "device": "D02",
+          "issue": "I02"
+        }
+      ],
+      "revision": 2,
+      "version": 1
+    },
+    "output": {
+      "decision": "HOLD",
+      "items": [
+        {
+          "check": "VIDEO",
+          "device": "D02",
+          "issue": "I02",
+          "next": "LINKED_RETEST",
+          "retest_failures": 0,
+          "site_failures": 0,
+          "state": "RETEST_REQUIRED"
+        }
+      ],
+      "revision": 2
+    },
+    "title": "A repair after a site pass",
+    "why": "The camera passed on day 5. A repair on day 7 leaves the new work untested."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "repair-after-retest",
+    "input": {
+      "events": [
+        {
+          "check": "VIDEO",
+          "day": 1,
+          "device": "D02",
+          "event": "FACTORY",
+          "link": "NONE",
+          "result": "PASS",
+          "revision": 2
+        },
+        {
+          "check": "VIDEO",
+          "day": 2,
+          "device": "D02",
+          "event": "SITE",
+          "link": "I02",
+          "result": "FAIL",
+          "revision": 2
+        },
+        {
+          "check": "VIDEO",
+          "day": 3,
+          "device": "D02",
+          "event": "FIX",
+          "link": "I02",
+          "result": "REPORTED",
+          "revision": 2
+        },
+        {
+          "check": "VIDEO",
+          "day": 5,
+          "device": "D02",
+          "event": "RETEST",
+          "link": "I02",
+          "result": "PASS",
+          "revision": 2
+        },
+        {
+          "check": "VIDEO",
+          "day": 7,
+          "device": "D02",
+          "event": "FIX",
+          "link": "I02",
+          "result": "REPORTED",
+          "revision": 2
+        }
+      ],
+      "items": [
+        {
+          "check": "VIDEO",
+          "device": "D02",
+          "issue": "I02"
+        }
+      ],
+      "revision": 2,
+      "version": 1
+    },
+    "output": {
+      "decision": "HOLD",
+      "items": [
+        {
+          "check": "VIDEO",
+          "device": "D02",
+          "issue": "I02",
+          "next": "LINKED_RETEST",
+          "retest_failures": 0,
+          "site_failures": 1,
+          "state": "RETEST_REQUIRED"
+        }
+      ],
+      "revision": 2
+    },
+    "title": "Another repair after a successful retest",
+    "why": "The retest on day 5 covers the first repair only. The work on day 7 needs its own later retest."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "failed-retests",
+    "input": {
+      "events": [
+        {
+          "check": "VIDEO",
+          "day": 1,
+          "device": "D02",
+          "event": "FACTORY",
+          "link": "NONE",
+          "result": "PASS",
+          "revision": 2
+        },
+        {
+          "check": "VIDEO",
+          "day": 2,
+          "device": "D02",
+          "event": "SITE",
+          "link": "I02",
+          "result": "FAIL",
+          "revision": 2
+        },
+        {
+          "check": "VIDEO",
+          "day": 3,
+          "device": "D02",
+          "event": "FIX",
+          "link": "I02",
+          "result": "REPORTED",
+          "revision": 2
+        },
+        {
+          "check": "VIDEO",
+          "day": 4,
+          "device": "D02",
+          "event": "RETEST",
+          "link": "I02",
+          "result": "FAIL",
+          "revision": 2
+        },
+        {
+          "check": "VIDEO",
+          "day": 5,
+          "device": "D02",
+          "event": "RETEST",
+          "link": "I02",
+          "result": "FAIL",
+          "revision": 2
+        },
+        {
+          "check": "VIDEO",
+          "day": 6,
+          "device": "D02",
+          "event": "RETEST",
+          "link": "I02",
+          "result": "FAIL",
+          "revision": 2
+        }
+      ],
+      "items": [
+        {
+          "check": "VIDEO",
+          "device": "D02",
+          "issue": "I02"
+        }
+      ],
+      "revision": 2,
+      "version": 1
+    },
+    "output": {
+      "decision": "HOLD",
+      "items": [
+        {
+          "check": "VIDEO",
+          "device": "D02",
+          "issue": "I02",
+          "next": "REPORT_FIX",
+          "retest_failures": 3,
+          "site_failures": 1,
+          "state": "OPEN"
+        }
+      ],
+      "revision": 2
+    },
+    "title": "Three failed retests",
+    "why": "The same camera failed one site test and three retests on different days. The issue remains open."
   }
 ]

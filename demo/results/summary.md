@@ -10,12 +10,12 @@ Two of four items are ready. The D04 camera passed its retest on day 8, and that
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D01 | CONTACT | I01 | READY_FOR_REVIEW | 0 | HUMAN_REVIEW |
-| D02 | VIDEO | I02 | RETEST_REQUIRED | 1 | LINKED_RETEST |
-| D03 | CALL | I03 | OPEN | 2 | REPORT_FIX |
-| D04 | VIDEO | I04 | READY_FOR_REVIEW | 1 | HUMAN_REVIEW |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D01 | CONTACT | I01 | READY_FOR_REVIEW | 0 | 0 | HUMAN_REVIEW |
+| D02 | VIDEO | I02 | RETEST_REQUIRED | 1 | 0 | LINKED_RETEST |
+| D03 | CALL | I03 | OPEN | 2 | 0 | REPORT_FIX |
+| D04 | VIDEO | I04 | READY_FOR_REVIEW | 1 | 0 | HUMAN_REVIEW |
 
 ## The same list after the missing evidence
 
@@ -25,12 +25,12 @@ The D02 camera passed its own retest on day 11. The help point got a new repair 
 
 Decision: READY_FOR_REVIEW.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D01 | CONTACT | I01 | READY_FOR_REVIEW | 0 | HUMAN_REVIEW |
-| D02 | VIDEO | I02 | READY_FOR_REVIEW | 1 | HUMAN_REVIEW |
-| D03 | CALL | I03 | READY_FOR_REVIEW | 2 | HUMAN_REVIEW |
-| D04 | VIDEO | I04 | READY_FOR_REVIEW | 1 | HUMAN_REVIEW |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D01 | CONTACT | I01 | READY_FOR_REVIEW | 0 | 0 | HUMAN_REVIEW |
+| D02 | VIDEO | I02 | READY_FOR_REVIEW | 1 | 0 | HUMAN_REVIEW |
+| D03 | CALL | I03 | READY_FOR_REVIEW | 2 | 0 | HUMAN_REVIEW |
+| D04 | VIDEO | I04 | READY_FOR_REVIEW | 1 | 0 | HUMAN_REVIEW |
 
 ## A site pass without a factory test
 
@@ -40,9 +40,9 @@ The site test passed on day 5. No factory result exists, so it earns no credit.
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D01 | CONTACT | I01 | FACTORY_REQUIRED | 0 | FACTORY_TEST |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D01 | CONTACT | I01 | FACTORY_REQUIRED | 0 | 0 | FACTORY_TEST |
 
 ## A failed factory test
 
@@ -52,9 +52,9 @@ A new factory session needs a new revision and a complete new packet.
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D01 | CONTACT | I01 | FACTORY_FAILED | 0 | NEW_REVISION |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D01 | CONTACT | I01 | FACTORY_FAILED | 0 | 0 | NEW_REVISION |
 
 ## A factory pass alone
 
@@ -64,9 +64,9 @@ Nobody has tested the contact on site yet.
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D01 | CONTACT | I01 | SITE_REQUIRED | 0 | SITE_TEST |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D01 | CONTACT | I01 | SITE_REQUIRED | 0 | 0 | SITE_TEST |
 
 ## Factory and site on one day
 
@@ -76,9 +76,9 @@ Records of one day have no order. A site pass earns credit only on a later day t
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D01 | CONTACT | I01 | SITE_REQUIRED | 0 | SITE_TEST |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D01 | CONTACT | I01 | SITE_REQUIRED | 0 | 0 | SITE_TEST |
 
 ## A repair report is not proof
 
@@ -88,9 +88,9 @@ Somebody reported a repair on day 7. The linked retest is still missing.
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D02 | VIDEO | I02 | RETEST_REQUIRED | 1 | LINKED_RETEST |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D02 | VIDEO | I02 | RETEST_REQUIRED | 1 | 0 | LINKED_RETEST |
 
 ## A retest on the day of the repair
 
@@ -100,9 +100,9 @@ The retest may have run before the repair, so it does not confirm it.
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D02 | VIDEO | I02 | RETEST_REQUIRED | 1 | LINKED_RETEST |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D02 | VIDEO | I02 | RETEST_REQUIRED | 1 | 0 | LINKED_RETEST |
 
 ## A site pass after a repair
 
@@ -112,9 +112,9 @@ An ordinary site test carries no issue number and cannot close the issue.
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D02 | VIDEO | I02 | RETEST_REQUIRED | 1 | LINKED_RETEST |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D02 | VIDEO | I02 | RETEST_REQUIRED | 1 | 0 | LINKED_RETEST |
 
 ## A failed retest
 
@@ -124,9 +124,9 @@ The repair did not hold, so the issue is open again and needs a new repair repor
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D02 | VIDEO | I02 | OPEN | 1 | REPORT_FIX |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D02 | VIDEO | I02 | OPEN | 1 | 1 | REPORT_FIX |
 
 ## A linked recovery
 
@@ -136,9 +136,9 @@ The failure, the repair report and the passing retest fall on three different da
 
 Decision: READY_FOR_REVIEW.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D02 | VIDEO | I02 | READY_FOR_REVIEW | 1 | HUMAN_REVIEW |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D02 | VIDEO | I02 | READY_FOR_REVIEW | 1 | 0 | HUMAN_REVIEW |
 
 ## A failure after the recovery
 
@@ -148,9 +148,9 @@ The same issue number opens again. The earlier retest no longer counts.
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D02 | VIDEO | I02 | OPEN | 2 | REPORT_FIX |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D02 | VIDEO | I02 | OPEN | 2 | 0 | REPORT_FIX |
 
 ## A failure before the factory pass
 
@@ -160,9 +160,9 @@ The site test failed on day 1 and the factory pass came on day 3. The later site
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D01 | CONTACT | I01 | OPEN | 1 | REPORT_FIX |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D01 | CONTACT | I01 | OPEN | 1 | 0 | REPORT_FIX |
 
 ## Pass and fail on one day
 
@@ -172,9 +172,9 @@ The site records of day 5 contradict each other. The later repair and retest do 
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D01 | CONTACT | I01 | CONFLICT | 1 | RECONCILE |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D01 | CONTACT | I01 | CONFLICT | 1 | 0 | RECONCILE |
 
 ## Two checks on one device
 
@@ -184,10 +184,10 @@ The contact passed and the video feed failed. Each check needs its own evidence.
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D01 | CONTACT | I01 | READY_FOR_REVIEW | 0 | HUMAN_REVIEW |
-| D01 | VIDEO | I02 | OPEN | 1 | REPORT_FIX |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D01 | CONTACT | I01 | READY_FOR_REVIEW | 0 | 0 | HUMAN_REVIEW |
+| D01 | VIDEO | I02 | OPEN | 1 | 0 | REPORT_FIX |
 
 ## A failure after a site pass
 
@@ -197,9 +197,9 @@ The contact passed on day 5 and failed on day 8.
 
 Decision: HOLD.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D01 | CONTACT | I01 | OPEN | 1 | REPORT_FIX |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D01 | CONTACT | I01 | OPEN | 1 | 0 | REPORT_FIX |
 
 ## The same contact without the failure record
 
@@ -209,9 +209,9 @@ One record was deleted from the previous packet. The program cannot know that an
 
 Decision: READY_FOR_REVIEW.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D01 | CONTACT | I01 | READY_FOR_REVIEW | 0 | HUMAN_REVIEW |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D01 | CONTACT | I01 | READY_FOR_REVIEW | 0 | 0 | HUMAN_REVIEW |
 
 ## The mixed handoff without its two unfinished items
 
@@ -221,10 +221,10 @@ D02 and D03 were left out of the packet. Nothing in the report says so.
 
 Decision: READY_FOR_REVIEW.
 
-| Device | Check | Issue | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D01 | CONTACT | I01 | READY_FOR_REVIEW | 0 | HUMAN_REVIEW |
-| D04 | VIDEO | I04 | READY_FOR_REVIEW | 1 | HUMAN_REVIEW |
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D01 | CONTACT | I01 | READY_FOR_REVIEW | 0 | 0 | HUMAN_REVIEW |
+| D04 | VIDEO | I04 | READY_FOR_REVIEW | 1 | 0 | HUMAN_REVIEW |
 
 ## A retest linked to another issue
 
@@ -242,9 +242,45 @@ The document stops in the middle.
 
 Output: `{"error": "INVALID"}`
 
+## A repair after a site pass
+
+Scenario `repair-after-pass`: exit 1, PASS.
+
+The camera passed on day 5. A repair on day 7 leaves the new work untested.
+
+Decision: HOLD.
+
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D02 | VIDEO | I02 | RETEST_REQUIRED | 0 | 0 | LINKED_RETEST |
+
+## Another repair after a successful retest
+
+Scenario `repair-after-retest`: exit 1, PASS.
+
+The retest on day 5 covers the first repair only. The work on day 7 needs its own later retest.
+
+Decision: HOLD.
+
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D02 | VIDEO | I02 | RETEST_REQUIRED | 1 | 0 | LINKED_RETEST |
+
+## Three failed retests
+
+Scenario `failed-retests`: exit 1, PASS.
+
+The same camera failed one site test and three retests on different days. The issue remains open.
+
+Decision: HOLD.
+
+| Device | Check | Issue | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D02 | VIDEO | I02 | OPEN | 1 | 3 | REPORT_FIX |
+
 ## Totals
 
-Scenarios: 20 PASS, 0 FAIL.
+Scenarios: 23 PASS, 0 FAIL.
 
 ## Limits
 

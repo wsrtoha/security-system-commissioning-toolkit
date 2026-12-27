@@ -1,5 +1,13 @@
 # Review history
 
+## v0.2.0 report changes
+
+A second AI provider wrote this version. In v0.1.0, a repair reported after a passing site test or retest changed nothing, so an item could stay READY_FOR_REVIEW with untested work. Now such an item returns to RETEST_REQUIRED. Each row also counts the days with a failed retest.
+
+The AI that built v0.1.0 reviewed the change with a separate model of the rules and found no mismatch on 80,000 random packets.
+
+The input stays at version 1. The acceptance cases retain their original bytes. The tests combine their expected rows with the new fields in `tests/oracle/report-fields-v0.2.json` and compare the full serialized responses. New scenarios cover the changes in behavior.
+
 ## v0.1.0 author checks
 
 These are checks by the author side. None is a second-party review.

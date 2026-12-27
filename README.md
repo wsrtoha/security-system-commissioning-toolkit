@@ -2,7 +2,7 @@
 
 A synthetic punch list has four items: a door contact, two cameras and a help point. Camera D04 passed its retest on day 8. Camera D02 has a repair report from day 7 and nothing after it, so its issue stays in the queue whatever D04 did. The help point was repaired, passed its retest and failed again two days later. This offline Python lab reads such a list and names the next evidence each item needs.
 
-Version 0.1.0. Every device, record and rule is invented. The program reads one JSON document and prints one line. It contacts no equipment, and a report is not permission to commission anything.
+Version 0.2.0. Every device, record and rule is invented. The program reads one JSON document and prints one line. It contacts no equipment, and a report is not permission to commission anything.
 
 ## Quick start
 
@@ -15,17 +15,17 @@ python3 -B commission.py < examples/punch-list.json
 Output, exit code 1:
 
 ```
-{"decision":"HOLD","items":[{"check":"CONTACT","device":"D01","issue":"I01","next":"HUMAN_REVIEW","site_failures":0,"state":"READY_FOR_REVIEW"},{"check":"VIDEO","device":"D02","issue":"I02","next":"LINKED_RETEST","site_failures":1,"state":"RETEST_REQUIRED"},{"check":"CALL","device":"D03","issue":"I03","next":"REPORT_FIX","site_failures":2,"state":"OPEN"},{"check":"VIDEO","device":"D04","issue":"I04","next":"HUMAN_REVIEW","site_failures":1,"state":"READY_FOR_REVIEW"}],"revision":2}
+{"decision":"HOLD","items":[{"check":"CONTACT","device":"D01","issue":"I01","next":"HUMAN_REVIEW","retest_failures":0,"site_failures":0,"state":"READY_FOR_REVIEW"},{"check":"VIDEO","device":"D02","issue":"I02","next":"LINKED_RETEST","retest_failures":0,"site_failures":1,"state":"RETEST_REQUIRED"},{"check":"CALL","device":"D03","issue":"I03","next":"REPORT_FIX","retest_failures":0,"site_failures":2,"state":"OPEN"},{"check":"VIDEO","device":"D04","issue":"I04","next":"HUMAN_REVIEW","retest_failures":0,"site_failures":1,"state":"READY_FOR_REVIEW"}],"revision":2}
 ```
 
 ## Worked case: the punch list
 
-| Item | Issue | Records | State | Site failures | Next |
-|---|---|---|---|---|---|
-| D01 CONTACT | I01 | factory pass day 1, site pass day 5 | READY_FOR_REVIEW | 0 | HUMAN_REVIEW |
-| D02 VIDEO | I02 | factory pass day 1, site fail day 5, repair day 7 | RETEST_REQUIRED | 1 | LINKED_RETEST |
-| D03 CALL | I03 | factory pass day 1, site fail day 5, repair day 6, retest pass day 8, site fail day 10 | OPEN | 2 | REPORT_FIX |
-| D04 VIDEO | I04 | factory pass day 1, site fail day 5, repair day 7, retest pass day 8 | READY_FOR_REVIEW | 1 | HUMAN_REVIEW |
+| Item | Issue | Records | State | Site failures | Retest failures | Next |
+|---|---|---|---|---|---|---|
+| D01 CONTACT | I01 | factory pass day 1, site pass day 5 | READY_FOR_REVIEW | 0 | 0 | HUMAN_REVIEW |
+| D02 VIDEO | I02 | factory pass day 1, site fail day 5, repair day 7 | RETEST_REQUIRED | 1 | 0 | LINKED_RETEST |
+| D03 CALL | I03 | factory pass day 1, site fail day 5, repair day 6, retest pass day 8, site fail day 10 | OPEN | 2 | 0 | REPORT_FIX |
+| D04 VIDEO | I04 | factory pass day 1, site fail day 5, repair day 7, retest pass day 8 | READY_FOR_REVIEW | 1 | 0 | HUMAN_REVIEW |
 
 The decision is HOLD, because two items are unfinished.
 
@@ -54,16 +54,19 @@ The first three states come first and block all site credit. For the other four,
 | SITE_REQUIRED | OPEN | - | READY_FOR_REVIEW | - |
 | OPEN | - | RETEST_REQUIRED | - | - |
 | RETEST_REQUIRED | OPEN | - | - | READY_FOR_REVIEW |
-| READY_FOR_REVIEW | OPEN | - | - | - |
+| READY_FOR_REVIEW | OPEN | RETEST_REQUIRED | - | - |
 
 ## Why a repair needs a linked retest
 
 A repair report says that somebody did something. It does not say that the item works. Only a passing RETEST that carries the issue number closes the issue. It must come on a later day than the repair report, and a new repair report before or on the retest day restarts the wait. An ordinary site pass carries no issue number, so it closes nothing. `examples/recovery.json` holds the shortest complete cycle.
 
+A camera passes its site test on day 5. A technician reports a repair on day 7. The earlier pass cannot verify that work. The item goes back to RETEST_REQUIRED and the packet stays on HOLD until a later linked retest passes. The same rule applies when the day 5 pass was itself a retest.
+
 ## Days have no internal order
 
 Records carry a day and no time. The rules for one day follow from that:
 
+- A site pass and repair on the same day require a later linked retest. A repair alone cannot replace the initial site test.
 - A failure takes priority over a repair report on the same day.
 - A retest on the day of a repair report cannot confirm that repair.
 - PASS and FAIL of the same test on one day are a conflict. So are a site test and a retest of one item on one day.
@@ -80,7 +83,7 @@ python3 -B commission.py < examples/early-failure.json
 
 In this file the contact failed on site on day 1, passed the factory test on day 3 and passed on site on day 5. The state is OPEN. It needs a repair report and a linked retest after day 3.
 
-`site_failures` counts the days with a failed site test, including early ones and those in a conflict.
+`site_failures` and `retest_failures` count distinct days with a failed site test and a failed retest, respectively, for each item. Both include early failures and conflicting days. Duplicate records count once. A later pass keeps both counts. One failed site test followed by failed retests on three different days gives 1 and 3.
 
 ## Input
 
@@ -140,7 +143,7 @@ flowchart LR
     group --> conflict["conflict: any contradictory day"]
     conflict -->|none| factory["factory: pass, fail or missing"]
     factory -->|pass| days["days: one state change per later day"]
-    conflict -->|found| row["row: state, site failures, next evidence"]
+    conflict -->|found| row["row: state, site and retest failures, next evidence"]
     factory -->|fail or missing| row
     days --> row
     row --> decision["decision: HOLD or READY_FOR_REVIEW"]
@@ -157,7 +160,7 @@ flowchart LR
 python3 -B demo/run_demo.py
 ```
 
-Twenty scenarios run through the real command and are compared with literal expected answers. The committed output is in [demo/results/summary.md](demo/results/summary.md), and [docs/demo-guide.md](docs/demo-guide.md) explains how to reproduce it.
+Twenty-three scenarios run through the real command and are compared with literal expected answers. The committed output is in [demo/results/summary.md](demo/results/summary.md), and [docs/demo-guide.md](docs/demo-guide.md) explains how to reproduce it.
 
 ## Testing
 
@@ -166,7 +169,7 @@ python3 -B -W always::ResourceWarning -m unittest discover -s tests
 python3 tests/privacy_scan.py
 ```
 
-The suite runs 125 frozen acceptance cases through the command. It checks all 1296 four-day histories and 128 same-day combinations against literal tables, and all 49 pairs of states on two items. A second implementation must also agree on 4000 random histories. [docs/requirements-to-tests.md](docs/requirements-to-tests.md) maps each requirement to its tests.
+The suite runs 125 frozen acceptance cases through the command. The original inputs, exit codes and fields stay fixed. A separate fixture supplies the added fields for each valid report. The suite also checks all 1296 four-day histories and 128 same-day combinations against literal tables, and all 49 pairs of states on two items. A second implementation must also agree on 4000 random histories. [docs/requirements-to-tests.md](docs/requirements-to-tests.md) maps each requirement to its tests.
 
 Run `python3 tests/privacy_scan.py --self-test` on Linux, because it checks Unix permissions and named pipes. The credential gate needs `detect-secrets` 1.5.0: `python3 tests/credential_gate.py`, then the same with `--unfiltered`.
 

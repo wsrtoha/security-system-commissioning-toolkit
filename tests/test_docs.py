@@ -34,8 +34,9 @@ class Documents(unittest.TestCase):
         for row in json.loads(run_cli(data)[1])["items"]:
             records = ", ".join("%s day %d" % (names[e["event"], e["result"]], e["day"])
                                 for e in json.loads(data)["events"] if e["device"] == row["device"])
-            self.assertIn("| %s %s | %s | %s | %s | %d | %s |\n" % (
-                row["device"], row["check"], row["issue"], records, row["state"], row["site_failures"], row["next"]),
+            self.assertIn("| %s %s | %s | %s | %s | %d | %d | %s |\n" % (
+                row["device"], row["check"], row["issue"], records, row["state"], row["site_failures"],
+                row["retest_failures"], row["next"]),
                 read("README.md"))
 
     def test_the_readme_state_table_matches_the_code(self):
@@ -72,8 +73,8 @@ class Documents(unittest.TestCase):
             self.assertIn(line + "\n", read("README.md"))
 
     def test_the_readme_counts_match_the_files(self):
-        self.assertEqual(len(json.loads(read("demo/scenarios.json"))), 20)
-        self.assertIn("\nTwenty scenarios run", read("README.md"))
+        self.assertEqual(len(json.loads(read("demo/scenarios.json"))), 23)
+        self.assertIn("\nTwenty-three scenarios run", read("README.md"))
         cases = json.loads(read("tests/oracle/acceptance-oracle-v1.0.json"))["cases"]
         self.assertIn("runs %d frozen acceptance cases" % len(cases), read("README.md"))
 
@@ -96,9 +97,9 @@ class Documents(unittest.TestCase):
         self.assertEqual(json.loads(run_cli(data)[1])["items"][0]["state"], "OPEN")
 
     def test_the_version_is_the_same_everywhere(self):
-        self.assertEqual(commission.VERSION, "0.1.0")
-        self.assertIn("Version 0.1.0.", read("README.md"))
-        self.assertIn("version 0.1.0", read("docs/known-limitations.md"))
+        self.assertEqual(commission.VERSION, "0.2.0")
+        self.assertIn("Version 0.2.0.", read("README.md"))
+        self.assertIn("version 0.2.0", read("docs/known-limitations.md"))
 
     def test_the_documented_limits_match_the_code(self):
         table = dict(re.findall(r"^\| ([^|]+) \| (\d+) \|$", read("docs/assumptions.md"), re.M))

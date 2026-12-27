@@ -40,6 +40,9 @@ diff -u demo/results/summary.md demo-results/summary.md
 | items-omitted | the punch list without its unfinished items, which the program cannot detect | 0 |
 | wrong-link | a retest that names another item's issue | 2 |
 | malformed | text that stops in the middle | 2 |
+| repair-after-pass | a repair invalidates a prior site pass | 1 |
+| repair-after-retest | new work needs fresh evidence after a successful retest | 1 |
+| failed-retests | one site failure and three failed retests | 1 |
 
 Inputs, explanations and expected answers are literal values in `demo/scenarios.json`. The runner never works out an expected answer.
 

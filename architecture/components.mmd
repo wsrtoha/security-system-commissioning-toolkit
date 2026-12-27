@@ -5,7 +5,7 @@ flowchart LR
     group --> conflict["conflict: any contradictory day"]
     conflict -->|none| factory["factory: pass, fail or missing"]
     factory -->|pass| days["days: one state change per later day"]
-    conflict -->|found| row["row: state, site failures, next evidence"]
+    conflict -->|found| row["row: state, site and retest failures, next evidence"]
     factory -->|fail or missing| row
     days --> row
     row --> decision["decision: HOLD or READY_FOR_REVIEW"]

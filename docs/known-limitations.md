@@ -1,6 +1,6 @@
 # Known limitations
 
-These limits apply to version 0.1.0.
+These limits apply to version 0.2.0.
 
 | ID | Limitation |
 |---|---|
@@ -17,3 +17,4 @@ These limits apply to version 0.1.0.
 | L-11 | Up to 16384 bytes, the program waits until the sender closes the stream. It has no timeout. Byte 16385 is refused at once. |
 | L-12 | The demonstration runner trusts the parent of its output directory. Another user who can change that parent during the run could redirect the files. |
 | L-13 | A killed demonstration run can leave partial output behind. Ctrl-C after the runner's final interrupt check leaves the complete output. While Python starts or shuts down, Ctrl-C can end the runner with Python's own message and exit code. |
+| L-14 | Several failed site tests of an item on one day count once, and so do several failed retests. The records cannot distinguish repeat attempts from duplicate entries. |

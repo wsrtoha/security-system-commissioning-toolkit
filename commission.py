@@ -22,7 +22,7 @@ except KeyboardInterrupt:
     # Loading these takes most of the time before main() can handle Ctrl-C.
     sys.exit(130)
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 MAX_BYTES = 16384
 MAX_DEPTH = 6
 MAX_ITEMS = 12
@@ -200,7 +200,9 @@ def advance(state, seen):
     """Return the state after one day that has no contradiction. The state at the start of the day decides."""
     if failed(seen):
         return "OPEN"
-    if state in ("OPEN", "RETEST_REQUIRED") and ("FIX", "REPORTED") in seen:
+    if ("FIX", "REPORTED") in seen:
+        if state == "SITE_REQUIRED" and ("SITE", "PASS") not in seen:
+            return state
         # A test on the day of the repair report has no known order, so it cannot confirm that repair.
         return "RETEST_REQUIRED"
     if state == "RETEST_REQUIRED" and ("RETEST", "PASS") in seen:
@@ -240,6 +242,7 @@ def analyze(document):
             "issue": item["issue"],
             "state": state,
             "site_failures": sum(("SITE", "FAIL") in seen for seen in days.values()),
+            "retest_failures": sum(("RETEST", "FAIL") in seen for seen in days.values()),
             "next": NEXT[state],
         })
     ready = all(row["state"] == "READY_FOR_REVIEW" for row in rows)

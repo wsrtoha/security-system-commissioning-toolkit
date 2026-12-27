@@ -55,7 +55,7 @@ class Results(Workspace):
             "punch-list", "punch-list-complete", "no-factory", "factory-failed", "no-site", "same-day-site",
             "reported-fix", "same-day-retest", "ordinary-site-pass", "failed-retest", "recovery", "recurrence",
             "early-failure", "conflict", "shared-device", "late-failure", "failure-omitted", "items-omitted",
-            "wrong-link", "malformed"])
+            "wrong-link", "malformed", "repair-after-pass", "repair-after-retest", "failed-retests"])
         rows = [row for s in scenarios.values() for row in s["expect"].get("items", ())]
         self.assertEqual({(row["state"], row["next"]) for row in rows}, set(commission.NEXT.items()))
         for scenario in scenarios.values():
@@ -74,8 +74,8 @@ class Results(Workspace):
     def test_the_summary_shows_the_decision_and_every_row(self):
         mixed = demo.load_scenarios()[0]
         text = demo.summary([demo.run_scenario(mixed)])
-        for line in ("Decision: HOLD.", "| D02 | VIDEO | I02 | RETEST_REQUIRED | 1 | LINKED_RETEST |",
-                     "| D03 | CALL | I03 | OPEN | 2 | REPORT_FIX |"):
+        for line in ("Decision: HOLD.", "| D02 | VIDEO | I02 | RETEST_REQUIRED | 1 | 0 | LINKED_RETEST |",
+                     "| D03 | CALL | I03 | OPEN | 2 | 0 | REPORT_FIX |"):
             self.assertIn(line + "\n", text)
 
     def test_a_wrong_answer_fails_and_exits_1(self):

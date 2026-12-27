@@ -168,7 +168,8 @@
      "issue": "I01",
      "state": "READY_FOR_REVIEW",
      "site_failures": 0,
-     "next": "HUMAN_REVIEW"
+     "next": "HUMAN_REVIEW",
+     "retest_failures": 0
     },
     {
      "device": "D02",
@@ -176,7 +177,8 @@
      "issue": "I02",
      "state": "RETEST_REQUIRED",
      "site_failures": 1,
-     "next": "LINKED_RETEST"
+     "next": "LINKED_RETEST",
+     "retest_failures": 0
     },
     {
      "device": "D03",
@@ -184,7 +186,8 @@
      "issue": "I03",
      "state": "OPEN",
      "site_failures": 2,
-     "next": "REPORT_FIX"
+     "next": "REPORT_FIX",
+     "retest_failures": 0
     },
     {
      "device": "D04",
@@ -192,7 +195,8 @@
      "issue": "I04",
      "state": "READY_FOR_REVIEW",
      "site_failures": 1,
-     "next": "HUMAN_REVIEW"
+     "next": "HUMAN_REVIEW",
+     "retest_failures": 0
     }
    ]
   }
@@ -393,7 +397,8 @@
      "issue": "I01",
      "state": "READY_FOR_REVIEW",
      "site_failures": 0,
-     "next": "HUMAN_REVIEW"
+     "next": "HUMAN_REVIEW",
+     "retest_failures": 0
     },
     {
      "device": "D02",
@@ -401,7 +406,8 @@
      "issue": "I02",
      "state": "READY_FOR_REVIEW",
      "site_failures": 1,
-     "next": "HUMAN_REVIEW"
+     "next": "HUMAN_REVIEW",
+     "retest_failures": 0
     },
     {
      "device": "D03",
@@ -409,7 +415,8 @@
      "issue": "I03",
      "state": "READY_FOR_REVIEW",
      "site_failures": 2,
-     "next": "HUMAN_REVIEW"
+     "next": "HUMAN_REVIEW",
+     "retest_failures": 0
     },
     {
      "device": "D04",
@@ -417,7 +424,8 @@
      "issue": "I04",
      "state": "READY_FOR_REVIEW",
      "site_failures": 1,
-     "next": "HUMAN_REVIEW"
+     "next": "HUMAN_REVIEW",
+     "retest_failures": 0
     }
    ]
   }
@@ -459,7 +467,8 @@
      "issue": "I01",
      "state": "FACTORY_REQUIRED",
      "site_failures": 0,
-     "next": "FACTORY_TEST"
+     "next": "FACTORY_TEST",
+     "retest_failures": 0
     }
    ]
   }
@@ -510,7 +519,8 @@
      "issue": "I01",
      "state": "FACTORY_FAILED",
      "site_failures": 0,
-     "next": "NEW_REVISION"
+     "next": "NEW_REVISION",
+     "retest_failures": 0
     }
    ]
   }
@@ -552,7 +562,8 @@
      "issue": "I01",
      "state": "SITE_REQUIRED",
      "site_failures": 0,
-     "next": "SITE_TEST"
+     "next": "SITE_TEST",
+     "retest_failures": 0
     }
    ]
   }
@@ -603,7 +614,8 @@
      "issue": "I01",
      "state": "SITE_REQUIRED",
      "site_failures": 0,
-     "next": "SITE_TEST"
+     "next": "SITE_TEST",
+     "retest_failures": 0
     }
    ]
   }
@@ -663,7 +675,8 @@
      "issue": "I02",
      "state": "RETEST_REQUIRED",
      "site_failures": 1,
-     "next": "LINKED_RETEST"
+     "next": "LINKED_RETEST",
+     "retest_failures": 0
     }
    ]
   }
@@ -732,7 +745,8 @@
      "issue": "I02",
      "state": "RETEST_REQUIRED",
      "site_failures": 1,
-     "next": "LINKED_RETEST"
+     "next": "LINKED_RETEST",
+     "retest_failures": 0
     }
    ]
   }
@@ -801,7 +815,8 @@
      "issue": "I02",
      "state": "RETEST_REQUIRED",
      "site_failures": 1,
-     "next": "LINKED_RETEST"
+     "next": "LINKED_RETEST",
+     "retest_failures": 0
     }
    ]
   }
@@ -870,7 +885,8 @@
      "issue": "I02",
      "state": "OPEN",
      "site_failures": 1,
-     "next": "REPORT_FIX"
+     "next": "REPORT_FIX",
+     "retest_failures": 1
     }
    ]
   }
@@ -939,7 +955,8 @@
      "issue": "I02",
      "state": "READY_FOR_REVIEW",
      "site_failures": 1,
-     "next": "HUMAN_REVIEW"
+     "next": "HUMAN_REVIEW",
+     "retest_failures": 0
     }
    ]
   }
@@ -1017,7 +1034,8 @@
      "issue": "I02",
      "state": "OPEN",
      "site_failures": 2,
-     "next": "REPORT_FIX"
+     "next": "REPORT_FIX",
+     "retest_failures": 0
     }
    ]
   }
@@ -1077,7 +1095,8 @@
      "issue": "I01",
      "state": "OPEN",
      "site_failures": 1,
-     "next": "REPORT_FIX"
+     "next": "REPORT_FIX",
+     "retest_failures": 0
     }
    ]
   }
@@ -1155,7 +1174,8 @@
      "issue": "I01",
      "state": "CONFLICT",
      "site_failures": 1,
-     "next": "RECONCILE"
+     "next": "RECONCILE",
+     "retest_failures": 0
     }
    ]
   }
@@ -1229,7 +1249,8 @@
      "issue": "I01",
      "state": "READY_FOR_REVIEW",
      "site_failures": 0,
-     "next": "HUMAN_REVIEW"
+     "next": "HUMAN_REVIEW",
+     "retest_failures": 0
     },
     {
      "device": "D01",
@@ -1237,7 +1258,8 @@
      "issue": "I02",
      "state": "OPEN",
      "site_failures": 1,
-     "next": "REPORT_FIX"
+     "next": "REPORT_FIX",
+     "retest_failures": 0
     }
    ]
   }
@@ -1297,7 +1319,8 @@
      "issue": "I01",
      "state": "OPEN",
      "site_failures": 1,
-     "next": "REPORT_FIX"
+     "next": "REPORT_FIX",
+     "retest_failures": 0
     }
    ]
   }
@@ -1348,7 +1371,8 @@
      "issue": "I01",
      "state": "READY_FOR_REVIEW",
      "site_failures": 0,
-     "next": "HUMAN_REVIEW"
+     "next": "HUMAN_REVIEW",
+     "retest_failures": 0
     }
    ]
   }
@@ -1440,7 +1464,8 @@
      "issue": "I01",
      "state": "READY_FOR_REVIEW",
      "site_failures": 0,
-     "next": "HUMAN_REVIEW"
+     "next": "HUMAN_REVIEW",
+     "retest_failures": 0
     },
     {
      "device": "D04",
@@ -1448,7 +1473,8 @@
      "issue": "I04",
      "state": "READY_FOR_REVIEW",
      "site_failures": 1,
-     "next": "HUMAN_REVIEW"
+     "next": "HUMAN_REVIEW",
+     "retest_failures": 0
     }
    ]
   }
@@ -1560,6 +1586,234 @@
   "expect_exit": 2,
   "expect": {
    "error": "INVALID"
+  }
+ },
+ {
+  "id": "repair-after-pass",
+  "title": "A repair after a site pass",
+  "why": "The camera passed on day 5. A repair on day 7 leaves the new work untested.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02"
+    }
+   ],
+   "events": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I02"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02",
+     "state": "RETEST_REQUIRED",
+     "site_failures": 0,
+     "retest_failures": 0,
+     "next": "LINKED_RETEST"
+    }
+   ]
+  }
+ },
+ {
+  "id": "repair-after-retest",
+  "title": "Another repair after a successful retest",
+  "why": "The retest on day 5 covers the first repair only. The work on day 7 needs its own later retest.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02"
+    }
+   ],
+   "events": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 2,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 3,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I02"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02",
+     "state": "RETEST_REQUIRED",
+     "site_failures": 1,
+     "retest_failures": 0,
+     "next": "LINKED_RETEST"
+    }
+   ]
+  }
+ },
+ {
+  "id": "failed-retests",
+  "title": "Three failed retests",
+  "why": "The same camera failed one site test and three retests on different days. The issue remains open.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02"
+    }
+   ],
+   "events": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 2,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 3,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 4,
+     "event": "RETEST",
+     "result": "FAIL",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "RETEST",
+     "result": "FAIL",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 6,
+     "event": "RETEST",
+     "result": "FAIL",
+     "link": "I02"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02",
+     "state": "OPEN",
+     "site_failures": 1,
+     "retest_failures": 3,
+     "next": "REPORT_FIX"
+    }
+   ]
   }
  }
 ]

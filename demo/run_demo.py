@@ -84,9 +84,9 @@ def tables(result):
         # A wrong answer can have any shape, so it is shown as it came.
         return ["Output: `%s`" % json.dumps(report, sort_keys=True)]
     lines = ["Decision: %s." % report["decision"], "",
-             "| Device | Check | Issue | State | Site failures | Next |", "|---|---|---|---|---|---|"]
-    return lines + ["| %s | %s | %s | %s | %d | %s |" % tuple(
-        row[key] for key in ("device", "check", "issue", "state", "site_failures", "next")) for row in report["items"]]
+             "| Device | Check | Issue | State | Site failures | Retest failures | Next |", "|---|---|---|---|---|---|---|"]
+    return lines + ["| %s | %s | %s | %s | %d | %d | %s |" % tuple(
+        row[key] for key in ("device", "check", "issue", "state", "site_failures", "retest_failures", "next")) for row in report["items"]]
 
 
 def summary(results):

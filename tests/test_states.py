@@ -12,7 +12,7 @@ TABLE = {
     "S": "S Y O S S O",
     "O": "O O O R O O",
     "R": "R R O R Y O",
-    "Y": "Y Y O Y Y O",
+    "Y": "Y Y O R Y O",
 }
 NAMES = {"S": "SITE_REQUIRED", "O": "OPEN", "R": "RETEST_REQUIRED", "Y": "READY_FOR_REVIEW"}
 # Records that put an item into each state before day 5.
@@ -24,12 +24,12 @@ SAME_DAY = {
     "": "S O R Y",
     "SP": "Y O R Y",
     "SF": "O O O O",
-    "F": "S R R Y",
+    "F": "S R R R",
     "RP": "S O Y Y",
     "RF": "O O O O",
-    "SP F": "Y R R Y",
+    "SP F": "R R R R",
     "SF F": "O O O O",
-    "F RP": "S R R Y",
+    "F RP": "S R R R",
     "F RF": "O O O O",
 }
 SHORT = {"SP": "SITE PASS", "SF": "SITE FAIL", "F": "FIX REPORTED", "RP": "RETEST PASS", "RF": "RETEST FAIL"}
@@ -160,17 +160,19 @@ def second_opinion(days, factory, result):
     if result != "PASS":
         return ("FACTORY_FAILED" if result else "FACTORY_REQUIRED"), failures
     bad = [day for day, found in days.items() if found & {"SITE FAIL", "RETEST FAIL"}]
-    if not bad:
-        passed = any("SITE PASS" in found and day > factory for day, found in days.items())
-        return ("READY_FOR_REVIEW" if passed else "SITE_REQUIRED"), failures
-    credit_from = max(factory, *bad)
-    fixes = [day for day, found in days.items() if "FIX REPORTED" in found and day > credit_from]
-    if not fixes:
-        return "OPEN", failures
-    for day in sorted(days):
-        # A retest closes the issue when some repair came on an earlier day and none was reported that day.
-        if day > min(fixes) and day not in fixes and "RETEST PASS" in days[day]:
+    if bad:
+        fixes = [d for d in days if d > max(factory, *bad) and "FIX REPORTED" in days[d]]
+        if not fixes:
+            return "OPEN", failures
+    else:
+        passes = [d for d in days if d > factory and "SITE PASS" in days[d]]
+        if not passes:
+            return "SITE_REQUIRED", failures
+        fixes = [d for d in days if d >= min(passes) and "FIX REPORTED" in days[d]]
+        if not fixes:
             return "READY_FOR_REVIEW", failures
+    if any(d > max(fixes) and "RETEST PASS" in days[d] for d in days):
+        return "READY_FOR_REVIEW", failures
     return "RETEST_REQUIRED", failures
 
 
