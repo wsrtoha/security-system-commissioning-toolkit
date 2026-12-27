@@ -1,0 +1,1565 @@
+[
+ {
+  "id": "punch-list",
+  "title": "A mixed handoff",
+  "why": "Two of four items are ready. The D04 camera passed its retest on day 8, and that says nothing about the D02 camera. The help point failed again on day 10, after its retest had passed.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "issue": "I03"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "issue": "I04"
+    }
+   ],
+   "events": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I02"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I03"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "revision": 2,
+     "day": 6,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I03"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "revision": 2,
+     "day": 8,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I03"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "revision": 2,
+     "day": 10,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I03"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I04"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I04"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 8,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I04"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01",
+     "state": "READY_FOR_REVIEW",
+     "site_failures": 0,
+     "next": "HUMAN_REVIEW"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02",
+     "state": "RETEST_REQUIRED",
+     "site_failures": 1,
+     "next": "LINKED_RETEST"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "issue": "I03",
+     "state": "OPEN",
+     "site_failures": 2,
+     "next": "REPORT_FIX"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "issue": "I04",
+     "state": "READY_FOR_REVIEW",
+     "site_failures": 1,
+     "next": "HUMAN_REVIEW"
+    }
+   ]
+  }
+ },
+ {
+  "id": "punch-list-complete",
+  "title": "The same list after the missing evidence",
+  "why": "The D02 camera passed its own retest on day 11. The help point got a new repair report on day 11 and passed a retest on day 12.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "issue": "I03"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "issue": "I04"
+    }
+   ],
+   "events": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 11,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I02"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I03"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "revision": 2,
+     "day": 6,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I03"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "revision": 2,
+     "day": 8,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I03"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "revision": 2,
+     "day": 10,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I03"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "revision": 2,
+     "day": 11,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I03"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "revision": 2,
+     "day": 12,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I03"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I04"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I04"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 8,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I04"
+    }
+   ]
+  },
+  "expect_exit": 0,
+  "expect": {
+   "revision": 2,
+   "decision": "READY_FOR_REVIEW",
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01",
+     "state": "READY_FOR_REVIEW",
+     "site_failures": 0,
+     "next": "HUMAN_REVIEW"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02",
+     "state": "READY_FOR_REVIEW",
+     "site_failures": 1,
+     "next": "HUMAN_REVIEW"
+    },
+    {
+     "device": "D03",
+     "check": "CALL",
+     "issue": "I03",
+     "state": "READY_FOR_REVIEW",
+     "site_failures": 2,
+     "next": "HUMAN_REVIEW"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "issue": "I04",
+     "state": "READY_FOR_REVIEW",
+     "site_failures": 1,
+     "next": "HUMAN_REVIEW"
+    }
+   ]
+  }
+ },
+ {
+  "id": "no-factory",
+  "title": "A site pass without a factory test",
+  "why": "The site test passed on day 5. No factory result exists, so it earns no credit.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01"
+    }
+   ],
+   "events": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "PASS",
+     "link": "NONE"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01",
+     "state": "FACTORY_REQUIRED",
+     "site_failures": 0,
+     "next": "FACTORY_TEST"
+    }
+   ]
+  }
+ },
+ {
+  "id": "factory-failed",
+  "title": "A failed factory test",
+  "why": "A new factory session needs a new revision and a complete new packet.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01"
+    }
+   ],
+   "events": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "FAIL",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "PASS",
+     "link": "NONE"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01",
+     "state": "FACTORY_FAILED",
+     "site_failures": 0,
+     "next": "NEW_REVISION"
+    }
+   ]
+  }
+ },
+ {
+  "id": "no-site",
+  "title": "A factory pass alone",
+  "why": "Nobody has tested the contact on site yet.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01"
+    }
+   ],
+   "events": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01",
+     "state": "SITE_REQUIRED",
+     "site_failures": 0,
+     "next": "SITE_TEST"
+    }
+   ]
+  }
+ },
+ {
+  "id": "same-day-site",
+  "title": "Factory and site on one day",
+  "why": "Records of one day have no order. A site pass earns credit only on a later day than the factory pass.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01"
+    }
+   ],
+   "events": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 1,
+     "event": "SITE",
+     "result": "PASS",
+     "link": "NONE"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01",
+     "state": "SITE_REQUIRED",
+     "site_failures": 0,
+     "next": "SITE_TEST"
+    }
+   ]
+  }
+ },
+ {
+  "id": "reported-fix",
+  "title": "A repair report is not proof",
+  "why": "Somebody reported a repair on day 7. The linked retest is still missing.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02"
+    }
+   ],
+   "events": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I02"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02",
+     "state": "RETEST_REQUIRED",
+     "site_failures": 1,
+     "next": "LINKED_RETEST"
+    }
+   ]
+  }
+ },
+ {
+  "id": "same-day-retest",
+  "title": "A retest on the day of the repair",
+  "why": "The retest may have run before the repair, so it does not confirm it.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02"
+    }
+   ],
+   "events": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I02"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02",
+     "state": "RETEST_REQUIRED",
+     "site_failures": 1,
+     "next": "LINKED_RETEST"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ordinary-site-pass",
+  "title": "A site pass after a repair",
+  "why": "An ordinary site test carries no issue number and cannot close the issue.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02"
+    }
+   ],
+   "events": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 9,
+     "event": "SITE",
+     "result": "PASS",
+     "link": "NONE"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02",
+     "state": "RETEST_REQUIRED",
+     "site_failures": 1,
+     "next": "LINKED_RETEST"
+    }
+   ]
+  }
+ },
+ {
+  "id": "failed-retest",
+  "title": "A failed retest",
+  "why": "The repair did not hold, so the issue is open again and needs a new repair report.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02"
+    }
+   ],
+   "events": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 9,
+     "event": "RETEST",
+     "result": "FAIL",
+     "link": "I02"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02",
+     "state": "OPEN",
+     "site_failures": 1,
+     "next": "REPORT_FIX"
+    }
+   ]
+  }
+ },
+ {
+  "id": "recovery",
+  "title": "A linked recovery",
+  "why": "The failure, the repair report and the passing retest fall on three different days, in that order.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02"
+    }
+   ],
+   "events": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 9,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I02"
+    }
+   ]
+  },
+  "expect_exit": 0,
+  "expect": {
+   "revision": 2,
+   "decision": "READY_FOR_REVIEW",
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02",
+     "state": "READY_FOR_REVIEW",
+     "site_failures": 1,
+     "next": "HUMAN_REVIEW"
+    }
+   ]
+  }
+ },
+ {
+  "id": "recurrence",
+  "title": "A failure after the recovery",
+  "why": "The same issue number opens again. The earlier retest no longer counts.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02"
+    }
+   ],
+   "events": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 9,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 12,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I02"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02",
+     "state": "OPEN",
+     "site_failures": 2,
+     "next": "REPORT_FIX"
+    }
+   ]
+  }
+ },
+ {
+  "id": "early-failure",
+  "title": "A failure before the factory pass",
+  "why": "The site test failed on day 1 and the factory pass came on day 3. The later site pass does not clear the failure.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01"
+    }
+   ],
+   "events": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 1,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I01"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 3,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "PASS",
+     "link": "NONE"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01",
+     "state": "OPEN",
+     "site_failures": 1,
+     "next": "REPORT_FIX"
+    }
+   ]
+  }
+ },
+ {
+  "id": "conflict",
+  "title": "Pass and fail on one day",
+  "why": "The site records of day 5 contradict each other. The later repair and retest do not hide that.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01"
+    }
+   ],
+   "events": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I01"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I01"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 9,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I01"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01",
+     "state": "CONFLICT",
+     "site_failures": 1,
+     "next": "RECONCILE"
+    }
+   ]
+  }
+ },
+ {
+  "id": "shared-device",
+  "title": "Two checks on one device",
+  "why": "The contact passed and the video feed failed. Each check needs its own evidence.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01"
+    },
+    {
+     "device": "D01",
+     "check": "VIDEO",
+     "issue": "I02"
+    }
+   ],
+   "events": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I02"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01",
+     "state": "READY_FOR_REVIEW",
+     "site_failures": 0,
+     "next": "HUMAN_REVIEW"
+    },
+    {
+     "device": "D01",
+     "check": "VIDEO",
+     "issue": "I02",
+     "state": "OPEN",
+     "site_failures": 1,
+     "next": "REPORT_FIX"
+    }
+   ]
+  }
+ },
+ {
+  "id": "late-failure",
+  "title": "A failure after a site pass",
+  "why": "The contact passed on day 5 and failed on day 8.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01"
+    }
+   ],
+   "events": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 8,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I01"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "revision": 2,
+   "decision": "HOLD",
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01",
+     "state": "OPEN",
+     "site_failures": 1,
+     "next": "REPORT_FIX"
+    }
+   ]
+  }
+ },
+ {
+  "id": "failure-omitted",
+  "title": "The same contact without the failure record",
+  "why": "One record was deleted from the previous packet. The program cannot know that and reports the item as ready.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01"
+    }
+   ],
+   "events": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "PASS",
+     "link": "NONE"
+    }
+   ]
+  },
+  "expect_exit": 0,
+  "expect": {
+   "revision": 2,
+   "decision": "READY_FOR_REVIEW",
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01",
+     "state": "READY_FOR_REVIEW",
+     "site_failures": 0,
+     "next": "HUMAN_REVIEW"
+    }
+   ]
+  }
+ },
+ {
+  "id": "items-omitted",
+  "title": "The mixed handoff without its two unfinished items",
+  "why": "D02 and D03 were left out of the packet. Nothing in the report says so.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "issue": "I04"
+    }
+   ],
+   "events": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I04"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I04"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 8,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I04"
+    }
+   ]
+  },
+  "expect_exit": 0,
+  "expect": {
+   "revision": 2,
+   "decision": "READY_FOR_REVIEW",
+   "items": [
+    {
+     "device": "D01",
+     "check": "CONTACT",
+     "issue": "I01",
+     "state": "READY_FOR_REVIEW",
+     "site_failures": 0,
+     "next": "HUMAN_REVIEW"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "issue": "I04",
+     "state": "READY_FOR_REVIEW",
+     "site_failures": 1,
+     "next": "HUMAN_REVIEW"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wrong-link",
+  "title": "A retest linked to another issue",
+  "why": "The D02 retest names I04, the issue of the other camera. The whole packet is refused.",
+  "input": {
+   "version": 1,
+   "revision": 2,
+   "items": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "issue": "I02"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "issue": "I04"
+    }
+   ],
+   "events": [
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I02"
+    },
+    {
+     "device": "D02",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 11,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I04"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 1,
+     "event": "FACTORY",
+     "result": "PASS",
+     "link": "NONE"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 5,
+     "event": "SITE",
+     "result": "FAIL",
+     "link": "I04"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 7,
+     "event": "FIX",
+     "result": "REPORTED",
+     "link": "I04"
+    },
+    {
+     "device": "D04",
+     "check": "VIDEO",
+     "revision": 2,
+     "day": 8,
+     "event": "RETEST",
+     "result": "PASS",
+     "link": "I04"
+    }
+   ]
+  },
+  "expect_exit": 2,
+  "expect": {
+   "error": "INVALID"
+  }
+ },
+ {
+  "id": "malformed",
+  "title": "Text that is not complete JSON",
+  "why": "The document stops in the middle.",
+  "input": "{\"version\": 1, \"revision\": 2,",
+  "expect_exit": 2,
+  "expect": {
+   "error": "INVALID"
+  }
+ }
+]

@@ -1,0 +1,7 @@
+{"version": 1, "revision": 2, "items": [
+  {"device": "D01", "check": "CONTACT", "issue": "I01"}
+], "events": [
+  {"device": "D01", "check": "CONTACT", "revision": 2, "day": 1, "event": "SITE", "result": "FAIL", "link": "I01"},
+  {"device": "D01", "check": "CONTACT", "revision": 2, "day": 3, "event": "FACTORY", "result": "PASS", "link": "NONE"},
+  {"device": "D01", "check": "CONTACT", "revision": 2, "day": 5, "event": "SITE", "result": "PASS", "link": "NONE"}
+]}

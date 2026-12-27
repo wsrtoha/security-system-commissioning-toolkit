@@ -1,0 +1,14 @@
+flowchart LR
+    input["one packet as JSON"] --> parse["parse: strict JSON, 16384 bytes"]
+    parse --> validate["validate: fields, items, links and factory days"]
+    validate --> group["group: records by item and day"]
+    group --> conflict["conflict: any contradictory day"]
+    conflict -->|none| factory["factory: pass, fail or missing"]
+    factory -->|pass| days["days: one state change per later day"]
+    conflict -->|found| row["row: state, site failures, next evidence"]
+    factory -->|fail or missing| row
+    days --> row
+    row --> decision["decision: HOLD or READY_FOR_REVIEW"]
+    decision --> person["report for a human reviewer"]
+    parse -->|refused| invalid["INVALID, exit 2"]
+    validate -->|refused| invalid

@@ -1,0 +1,21 @@
+{"version": 1, "revision": 2, "items": [
+  {"device": "D01", "check": "CONTACT", "issue": "I01"},
+  {"device": "D02", "check": "VIDEO", "issue": "I02"},
+  {"device": "D03", "check": "CALL", "issue": "I03"},
+  {"device": "D04", "check": "VIDEO", "issue": "I04"}
+], "events": [
+  {"device": "D01", "check": "CONTACT", "revision": 2, "day": 1, "event": "FACTORY", "result": "PASS", "link": "NONE"},
+  {"device": "D01", "check": "CONTACT", "revision": 2, "day": 5, "event": "SITE", "result": "PASS", "link": "NONE"},
+  {"device": "D02", "check": "VIDEO", "revision": 2, "day": 1, "event": "FACTORY", "result": "PASS", "link": "NONE"},
+  {"device": "D02", "check": "VIDEO", "revision": 2, "day": 5, "event": "SITE", "result": "FAIL", "link": "I02"},
+  {"device": "D02", "check": "VIDEO", "revision": 2, "day": 7, "event": "FIX", "result": "REPORTED", "link": "I02"},
+  {"device": "D03", "check": "CALL", "revision": 2, "day": 1, "event": "FACTORY", "result": "PASS", "link": "NONE"},
+  {"device": "D03", "check": "CALL", "revision": 2, "day": 5, "event": "SITE", "result": "FAIL", "link": "I03"},
+  {"device": "D03", "check": "CALL", "revision": 2, "day": 6, "event": "FIX", "result": "REPORTED", "link": "I03"},
+  {"device": "D03", "check": "CALL", "revision": 2, "day": 8, "event": "RETEST", "result": "PASS", "link": "I03"},
+  {"device": "D03", "check": "CALL", "revision": 2, "day": 10, "event": "SITE", "result": "FAIL", "link": "I03"},
+  {"device": "D04", "check": "VIDEO", "revision": 2, "day": 1, "event": "FACTORY", "result": "PASS", "link": "NONE"},
+  {"device": "D04", "check": "VIDEO", "revision": 2, "day": 5, "event": "SITE", "result": "FAIL", "link": "I04"},
+  {"device": "D04", "check": "VIDEO", "revision": 2, "day": 7, "event": "FIX", "result": "REPORTED", "link": "I04"},
+  {"device": "D04", "check": "VIDEO", "revision": 2, "day": 8, "event": "RETEST", "result": "PASS", "link": "I04"}
+]}

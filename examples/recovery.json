@@ -1,0 +1,8 @@
+{"version": 1, "revision": 2, "items": [
+  {"device": "D02", "check": "VIDEO", "issue": "I02"}
+], "events": [
+  {"device": "D02", "check": "VIDEO", "revision": 2, "day": 1, "event": "FACTORY", "result": "PASS", "link": "NONE"},
+  {"device": "D02", "check": "VIDEO", "revision": 2, "day": 5, "event": "SITE", "result": "FAIL", "link": "I02"},
+  {"device": "D02", "check": "VIDEO", "revision": 2, "day": 7, "event": "FIX", "result": "REPORTED", "link": "I02"},
+  {"device": "D02", "check": "VIDEO", "revision": 2, "day": 9, "event": "RETEST", "result": "PASS", "link": "I02"}
+]}
